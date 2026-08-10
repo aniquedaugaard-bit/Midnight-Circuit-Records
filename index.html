@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Midnight Circuit Records</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at top left, #551a72 0%, transparent 30%),
+                radial-gradient(circle at top right, #003b63 0%, transparent 35%),
+                linear-gradient(135deg, #080812, #111128, #090914);
+            color: white;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 70px 20px 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        header h1 {
+            font-size: 3.3rem;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-shadow:
+                0 0 10px #d946ef,
+                0 0 20px #9333ea,
+                0 0 35px #2563eb;
+        }
+
+        header p {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #c9c9df;
+        }
+
+        .intro {
+            max-width: 850px;
+            margin: 40px auto 15px;
+            padding: 0 25px;
+            text-align: center;
+            line-height: 1.7;
+            color: #d7d7e8;
+        }
+
+        .intro h2 {
+            color: #e879f9;
+            margin-bottom: 15px;
+            font-size: 2rem;
+        }
+
+        .songs {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .song-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .song-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 35px rgba(168, 85, 247, 0.35);
+        }
+
+        .album-art {
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background:
+                linear-gradient(135deg,
+                rgba(219, 39, 119, 0.85),
+                rgba(124, 58, 237, 0.85),
+                rgba(37, 99, 235, 0.85));
+        }
+
+        .song-info {
+            padding: 24px;
+        }
+
+        .song-number {
+            color: #a78bfa;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .song-info h2 {
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .genre {
+            color: #f0abfc;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #cfcfdf;
+            line-height: 1.6;
+            min-height: 105px;
+        }
+
+        .tool {
+            margin-top: 18px;
+            font-size: 0.9rem;
+            color: #aaaac0;
+        }
+
+        .tool strong {
+            color: #ffffff;
+        }
+
+        .listen-button {
+            display: inline-block;
+            margin-top: 20px;
+            width: 100%;
+            text-align: center;
+            padding: 13px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(90deg, #db2777, #9333ea, #2563eb);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .listen-button:hover {
+            transform: scale(1.03);
+            opacity: 0.9;
+        }
+
+        .tools-section {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 35px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.12);
+            text-align: center;
+        }
+
+        .tools-section h2 {
+            color: #e879f9;
+            margin-bottom: 18px;
+        }
+
+        .tools-section p {
+            line-height: 1.7;
+            color: #d7d7e8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            color: #9999ad;
+        }
+
+        footer strong {
+            color: #e879f9;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .songs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MIDNIGHT CIRCUIT RECORDS</h1>
+    <p>AI-Generated Sounds for the Future</p>
+</header>
+
+<section class="intro">
+    <h2>Welcome to the Record Label</h2>
+
+    <p>
+        Midnight Circuit Records is a collection of AI-generated music
+        exploring technology, college life, creativity, motivation, and
+        futuristic sounds. Each song was created by experimenting with
+        different musical themes and prompts using generative AI.
+    </p>
+</section>
+
+
+<main class="songs">
+
+    <!-- SONG 1 -->
+    <article class="song-card">
+        <div class="album-art">🌃</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 01</p>
+
+            <h2>Neon After Midnight</h2>
+
+            <p class="genre">Futuristic R&amp;B</p>
+
+            <p class="description">
+                A smooth late-night R&amp;B track inspired by driving through
+                a futuristic city surrounded by neon lights while thinking
+                about what the future may hold.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/mNQFtS4vIRF6pIZK"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 2 -->
+    <article class="song-card">
+        <div class="album-art">💻</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 02</p>
+
+            <h2>Digital Heartbeat</h2>
+
+            <p class="genre">Electronic Pop</p>
+
+            <p class="description">
+                An energetic electronic pop song about technology connecting
+                people and becoming a growing part of our everyday lives.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/UayvDIrssMXzBOp8"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 3 -->
+    <article class="song-card">
+        <div class="album-art">🏔️</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 03</p>
+
+            <h2>Colorado Nights</h2>
+
+            <p class="genre">Chill Hip-Hop / R&amp;B</p>
+
+            <p class="description">
+                A relaxing nighttime track inspired by Colorado mountains,
+                glowing city lights, peaceful drives, and taking time to
+                unwind after a long day.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/T5QtEefyUtrb9CCG"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 4 -->
+    <article class="song-card">
+        <div class="album-art">⌨️</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 04</p>
+
+            <h2>Code Until Sunrise</h2>
+
+            <p class="genre">Lo-Fi Hip-Hop</p>
+
+            <p class="description">
+                A mellow study song about a college student staying up late
+                learning to code, fixing errors, solving problems, and finally
+                watching the program work.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/xLDhlO7jlmckVy2s"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 5 -->
+    <article class="song-card">
+        <div class="album-art">⚡</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 05</p>
+
+            <h2>Electric Dreams</h2>
+
+            <p class="genre">Synthwave / Electronic Pop</p>
+
+            <p class="description">
+                An energetic synthwave track inspired by neon streets,
+                possibilities, independence, and moving confidently toward
+                the future.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/s9M3i2fankbFt0IN"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 6 -->
+    <article class="song-card">
+        <div class="album-art">🤖</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 06</p>
+
+            <h2>Breaking the Algorithm</h2>
+
+            <p class="genre">Futuristic Hip-Hop</p>
+
+            <p class="description">
+                A confident hip-hop track about thinking independently,
+                using technology as a tool, and remaining in control of
+                your own choices and future.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/TI6H14de2cnFAXIz"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 7 -->
+    <article class="song-card">
+        <div class="album-art">☁️</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 07</p>
+
+            <h2>Cloud Nine</h2>
+
+            <p class="genre">Dreamy Pop / R&amp;B</p>
+
+            <p class="description">
+                A positive and relaxing song about recognizing personal
+                progress, leaving stress behind, and becoming more confident
+                about the future.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/oFLfr0YbXYwC7VaD"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 8 -->
+    <article class="song-card">
+        <div class="album-art">🌐</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 08</p>
+
+            <h2>Cyber City</h2>
+
+            <p class="genre">Electronic / Cyberpunk</p>
+
+            <p class="description">
+                A high-energy futuristic track imagining a city filled with
+                neon lights, technology, digital displays, and humans and
+                machines working together.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/Vc30otZAQJblq6nH"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 9 -->
+    <article class="song-card">
+        <div class="album-art">🎓</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 09</p>
+
+            <h2>One More Semester</h2>
+
+            <p class="genre">Modern Pop</p>
+
+            <p class="description">
+                A motivational college anthem about deadlines, assignments,
+                long nights, learning new skills, and getting one step closer
+                to reaching a future career.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/1NlxsrHSPv1WFrdm5"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+
+    <!-- SONG 10 -->
+    <article class="song-card">
+        <div class="album-art">🚀</div>
+
+        <div class="song-info">
+            <p class="song-number">Track 10</p>
+
+            <h2>Future Starts Now</h2>
+
+            <p class="genre">Electronic Pop / Hip-Hop</p>
+
+            <p class="description">
+                An uplifting final track about learning new skills,
+                working with AI and technology, and realizing that building
+                the future begins with the choices we make today.
+            </p>
+
+            <p class="tool">
+                <strong>AI Music Tool:</strong> Suno
+            </p>
+
+            <a class="listen-button"
+               href="https://suno.com/s/2pcNNCAyoBLzdcXy"
+               target="_blank">
+               ▶ Listen to Song
+            </a>
+        </div>
+    </article>
+
+</main>
+
+
+<section class="tools-section">
+
+    <h2>Generative AI Used</h2>
+
+    <p>
+        <strong>Suno</strong> was used to generate the AI music for this
+        record label. <strong>ChatGPT</strong> was used to assist with
+        brainstorming song concepts, lyrics, music styles, descriptions,
+        and website code.
+    </p>
+
+</section>
+
+
+<footer>
+    <p>
+        <strong>Midnight Circuit Records</strong><br>
+        CSC150 – Introduction to AI and Analytics<br>
+        AI Record Label Project
+    </p>
+</footer>
+
+</body>
+</html>
